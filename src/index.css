@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+:root {
+  --font-heading: "Inter", sans-serif;
+  --font-heading1: "Poppins", sans-serif;
+  --font-body: "Lato", sans-serif;
+  --font-body1: "Roboto", sans-serif;
+  --font-handwritten: "Work Sans", cursive;
+
+  --color-background: #f9fafb;
+  --color-card: #ffffff;
+  --color-text: #111827;
+  --color-navbar: #ffffff;
+  --color-border: #e5e7eb;
+}
+@theme {
+  /* Base UI */
+  --color-app: #f9fafb;
+  --color-card: #ffffff;
+  --color-border: #e5e7eb;
+
+  /* Text */
+  --color-text-primary: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #9ca3af;
+
+  /* Accent */
+  --color-accent-primary: #3b82f6;
+  --color-accent-secondary: #f59e0b;
+  --color-accent-success: #10b981;
+  --color-accent-error: #ef4444;
+
+  /* Notes Variants (sticky-note style) */
+  --color-note-yellow: #fef9c3;
+  --color-note-pink: #fce7f3;
+  --color-note-blue: #dbeafe;
+  --color-note-green: #dcfce7;
+  --color-note-gray: #f3f4f6;
+}
+
+input,
+textarea {
+  border: none;
+}
+input:focus,
+textarea:focus {
+  outline: none;
+}
+/* Dark theme */
+.dark {
+  --color-background: #111827;
+  --color-card: #1f2937;
+  --color-text: #f9fafb;
+  --color-navbar: #1f2937;
+  --color-border: #374151;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  margin: 0;
+  font-family: "Inter", sans-serif;
+}
+* {
+  font-family: var(--font-body);
+}
+
+.logo {
+  font-family: var(--font-body);
+  color: rgb(0, 195, 255);
+  font-weight: 700;
+
+  text-shadow: 1px 2px 5px rgba(128, 128, 128, 0.178);
+}
+.nav {
+  border-bottom: 0.1px solid rgba(128, 128, 128, 0.376);
+}
+.nav.light {
+  background-color: #ffffff;
+  color: black;
+}
+.nav.dark {
+  background-color: #000000;
+  color: white;
+}
+.srch {
+  transition-duration: 200ms;
+}
+.srch.light {
+  background-color: #e5e7eb;
+  color: rgb(72, 72, 72);
+}
+.srch.dark {
+  background-color: #ffffff;
+  color: #111827;
+}
+.srchbtn.light {
+  color: rgb(0, 0, 0);
+}
+.srchbtn.dark {
+  color: black;
+}
+.toggle.dark {
+  color: white;
+}
+.toggle.light {
+  color: rgb(101, 101, 101);
+}
+.main.dark {
+  background-color: black;
+}
+.take {
+  padding: 0px 15px;
+}
+.take.dark {
+  border: 0.1px solid white;
+  background-color: black;
+  color: white;
+}
+.title {
+  font-size: 25px;
+}
+.input-field {
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.input-field input {
+  border: none;
+  letter-spacing: 1px;
+}
+.input-field input:focus {
+  outline: none;
+}
+.input-field:hover {
+  box-shadow: 1px 2px 1px rgb(128, 128, 128);
+}
+.srch-btn {
+  font-size: 25px;
+  font-weight: 700;
+}
+[contenteditable][data-placeholder]:empty:before {
+  content: attr(data-placeholder);
+  color: gray;
+  pointer-events: none;
+}
+.view.view1 {
+  grid-template-columns: auto;
+}
+.view.view4 {
+  grid-template-columns: auto auto auto auto;
+}
+.notesec.sb {
+  background-color: black;
+  color: white;
+}
+.notesec.sw {
+  background-color: rgb(255, 255, 255);
+  color: black;
+}
