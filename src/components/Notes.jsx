@@ -1,9 +1,8 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNotes } from "./NotesContext";
 import { Paper } from "@mui/material";
-import { useEffect } from "react";
-import { MdDeleteOutline } from "react-icons/md";
 import { MdDelete } from "react-icons/md";
+
 const Notes = ({ view, setView, darkMode }) => {
   const { state, dispatch } = useNotes();
   const [isDelete, setIsDelete] = useState(false);
@@ -19,64 +18,65 @@ const Notes = ({ view, setView, darkMode }) => {
     handleResize();
 
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  }, [setView]);
 
-  let filteredData = state.notes.filter(
+  const searchQuery = state.searchQuery?.toLowerCase() || "";
+  const filteredData = state.notes.filter(
     (note) =>
-      note.title.toLowerCase().includes(state.searchQuery.toLowerCase()) ||
-      note.note.toLowerCase().includes(state.searchQuery.toLowerCase()) ||
-      note.label.toLowerCase().includes(state.searchQuery.toLowerCase())
+      note.title.toLowerCase().includes(searchQuery) ||
+      note.note.toLowerCase().includes(searchQuery) ||
+      note.label.toLowerCase().includes(searchQuery)
   );
 
   const handleDelete = (id) => {
     dispatch({ type: "Delete", ID: id });
   };
-  //From Hero
 
-  // Keep editor synced with reducer (without breaking caret)
-
-  //END
   return (
     <section
       className={`notesec ${darkMode ? "sb" : "sw"} w-full flex justify-center`}
     >
       <div
-        className={` mt-10 view gap-4 w-[80%] md:w-[70%] ${
+        className={`mt-10 gap-4 w-[80%] md:w-[70%] ${
           view
-            ? "lg:grid lg:grid-cols-4 xl:grid-cols-3 " // 👈 grid only from lg
+            ? "lg:grid lg:grid-cols-4 xl:grid-cols-3"
             : "flex flex-col gap-3"
-        } `}
+        }`}
       >
-        {filteredData.map((n, i) => {
-          return (
+        {filteredData.length > 0 ? (
+          filteredData.map((n) => (
             <Paper
               elevation={3}
-              style={{ backgroundColor: n.bgColor ? n.bgColor : "white" }}
               key={n.id}
-              className={`shadow-lg border min-h-[100px] flex flex-col overflow-hidden px-3 py-3  ${
-                n.bgColor ? n.bgColor : "bg-white"
-              }`}
+              style={{ backgroundColor: n.bgColor || "white" }}
+              className="shadow-lg border min-h-[100px] flex flex-col overflow-hidden px-3 py-3"
             >
-              <p>{n.title}</p>
+              <p className="font-semibold">{n.title}</p>
               <div
                 className="prose text-md"
                 dangerouslySetInnerHTML={{ __html: n.note }}
               />
-              <div>
-                {n.label ? (
-                  <label className="text-xs border px-2 py-0.5 rounded-sm">
-                    {n.label}
-                  </label>
-                ) : (
-                  ""
-                )}
-              </div>
-              <div className="w-full flex items-end justify-end text-[25]">
-                <MdDelete role="button" onClick={() => handleDelete(n.id)} />
+              {n.label && (
+                <div>
+                  <label className="text-xs border px-2 py-0.5 rounded-sm mt-2">
+                  {n.label}
+                </label>
+                </div>
+              )}
+              <div className="w-full flex items-end justify-end text-xl mt-2">
+                <MdDelete
+                  role="button"
+                  onClick={() => handleDelete(n.id)}
+                  className="cursor-pointer hover:text-red-500 transition"
+                />
               </div>
             </Paper>
-          );
-        })}
+          ))
+        ) : (
+          <p className="text-gray-500 text-center col-span-full">
+            No notes found
+          </p>
+        )}
       </div>
     </section>
   );
